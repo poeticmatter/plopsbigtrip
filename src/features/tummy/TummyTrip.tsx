@@ -226,7 +226,7 @@ export function TummyTrip({ onHome }: { onHome: () => void }) {
           <At x={TOILET_SPOT.x} y={TOILET_SPOT.y} scale={2}>
             <TapTarget onTap={goToToilet} isActive={isStep('goToToilet') && !isPlopInToilet}>
               <circle r={90} fill="transparent" />
-              <ToiletSide />
+              <ToiletSide outlineWidth={3} />
             </TapTarget>
           </At>
         )}

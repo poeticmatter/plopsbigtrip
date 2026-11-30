@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { JourneyMap } from '../features/home/JourneyMap';
+import { ToiletTime } from '../features/toilet/ToiletTime';
 import { TummyTrip } from '../features/tummy/TummyTrip';
 import { AppStateProvider } from './AppState';
 import type { GameId } from './games';
@@ -10,6 +11,8 @@ function GameScreen({ gameId, onHome }: { gameId: GameId; onHome: () => void }) 
   switch (gameId) {
     case 'tummy':
       return <TummyTrip onHome={onHome} />;
+    case 'toilet':
+      return <ToiletTime onHome={onHome} />;
     default:
       return <TummyTrip onHome={onHome} />;
   }

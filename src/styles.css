@@ -256,3 +256,28 @@ button {
     clip-path: inset(0 0 0 0);
   }
 }
+
+.spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.swirl-away {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: swirl-away 2s ease-in forwards;
+}
+
+@keyframes swirl-away {
+  to {
+    transform: rotate(540deg) scale(0);
+    opacity: 0;
+  }
+}

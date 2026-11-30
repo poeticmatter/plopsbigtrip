@@ -24,16 +24,18 @@ export function Apple() {
   );
 }
 
-export function ToiletSide() {
+/** Side view of a toilet facing left. Pass a thinner outline when drawing it scaled up. */
+export function ToiletSide({ outlineWidth = OUTLINE_WIDTH }: { outlineWidth?: number }) {
+  const outline = { ...stroke, strokeWidth: outlineWidth };
   return (
     <g>
-      <rect x={20} y={-70} width={42} height={80} rx={10} fill={colors.white} {...stroke} />
+      <rect x={20} y={-70} width={42} height={80} rx={10} fill={colors.white} {...outline} />
       <path
         d="M -62 -6 L 40 -6 Q 46 40 10 52 L 14 70 L -30 70 L -26 52 Q -58 40 -62 -6 Z"
         fill={colors.white}
-        {...stroke}
+        {...outline}
       />
-      <rect x={-68} y={-16} width={112} height={14} rx={7} fill={colors.tileLine} {...stroke} strokeWidth={4} />
+      <rect x={-68} y={-16} width={112} height={14} rx={7} fill={colors.tileLine} {...outline} />
     </g>
   );
 }
