@@ -18,15 +18,16 @@ export function At({ x, y, scale = 1, rotate = 0, children }: AtProps) {
 
 interface TapTargetProps {
   onTap: () => void;
-  /** Active targets gently "breathe" so the child always knows what to touch next. */
   isActive: boolean;
+  /** Highlighted targets gently "breathe" so the child knows what to touch next. Defaults to isActive. */
+  isHighlighted?: boolean;
   children: ReactNode;
 }
 
-export function TapTarget({ onTap, isActive, children }: TapTargetProps) {
+export function TapTarget({ onTap, isActive, isHighlighted = isActive, children }: TapTargetProps) {
   return (
     <g
-      className={isActive ? 'tap-target breathe' : 'tap-target'}
+      className={isActive && isHighlighted ? 'tap-target breathe' : 'tap-target'}
       onPointerDown={isActive ? onTap : undefined}
       style={{ pointerEvents: isActive ? 'auto' : 'none' }}
     >

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { JourneyMap } from '../features/home/JourneyMap';
+import { PipeSlide } from '../features/pipes/PipeSlide';
 import { ToiletTime } from '../features/toilet/ToiletTime';
 import { TummyTrip } from '../features/tummy/TummyTrip';
 import { AppStateProvider } from './AppState';
@@ -13,6 +14,8 @@ function GameScreen({ gameId, onHome }: { gameId: GameId; onHome: () => void }) 
       return <TummyTrip onHome={onHome} />;
     case 'toilet':
       return <ToiletTime onHome={onHome} />;
+    case 'pipes':
+      return <PipeSlide onHome={onHome} />;
     default:
       return <TummyTrip onHome={onHome} />;
   }
