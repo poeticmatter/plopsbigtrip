@@ -281,3 +281,7 @@ button {
     opacity: 0;
   }
 }
+
+.no-touch {
+  pointer-events: none;
+}
