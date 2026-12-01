@@ -1,7 +1,10 @@
 import { useState } from 'react';
+import { GrownUpsArea } from '../features/grownups/GrownUpsArea';
 import { JourneyMap } from '../features/home/JourneyMap';
-import { CleaningPlant } from '../features/plant/CleaningPlant';
 import { PipeSlide } from '../features/pipes/PipeSlide';
+import { CleaningPlant } from '../features/plant/CleaningPlant';
+import { BackToRiver } from '../features/river/BackToRiver';
+import { StickerBook } from '../features/stickers/StickerBook';
 import { ToiletTime } from '../features/toilet/ToiletTime';
 import { TummyTrip } from '../features/tummy/TummyTrip';
 import { AppStateProvider } from './AppState';
@@ -19,8 +22,8 @@ function GameScreen({ gameId, onHome }: { gameId: GameId; onHome: () => void }) 
       return <PipeSlide onHome={onHome} />;
     case 'plant':
       return <CleaningPlant onHome={onHome} />;
-    default:
-      return <TummyTrip onHome={onHome} />;
+    case 'river':
+      return <BackToRiver onHome={onHome} />;
   }
 }
 
@@ -40,8 +43,9 @@ function CurrentScreen() {
     case 'game':
       return <GameScreen key={screen.gameId} gameId={screen.gameId} onHome={goHome} />;
     case 'stickers':
+      return <StickerBook onHome={goHome} />;
     case 'grownUps':
-      return <JourneyMap onOpenGame={() => goHome()} onOpenStickers={goHome} onOpenGrownUps={goHome} />;
+      return <GrownUpsArea onClose={goHome} />;
   }
 }
 
