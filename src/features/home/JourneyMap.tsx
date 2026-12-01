@@ -94,8 +94,8 @@ export function JourneyMap({ onOpenGame, onOpenStickers, onOpenGrownUps }: Journ
   };
 
   return (
-    <div className="scene" style={{ background: colors.sky }}>
-      <svg className="scene-art" viewBox={`0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`} preserveAspectRatio="xMidYMid slice">
+    <div className="scene" style={{ background: `linear-gradient(${colors.sky} 75%, ${colors.grass} 75%)` }}>
+      <svg className="scene-art" viewBox={`0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`} preserveAspectRatio="xMidYMid meet">
         <ellipse cx={400} cy={1080} rx={700} ry={380} fill={colors.grass} />
         <ellipse cx={1250} cy={1100} rx={800} ry={400} fill={colors.grassDark} opacity={0.6} />
         <path d={TRAIL_PATH} fill="none" stroke={colors.cream} strokeWidth={46} strokeLinecap="round" />

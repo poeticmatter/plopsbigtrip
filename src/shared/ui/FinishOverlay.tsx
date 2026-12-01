@@ -1,5 +1,4 @@
 import type { GameId } from '../../app/games';
-import { SCENE_HEIGHT } from '../theme';
 import { GameArt } from './GameArt';
 import { AgainIcon, HomeIcon } from './Icons';
 import { Sticker } from './Sticker';
@@ -14,7 +13,7 @@ interface FinishOverlayProps {
 export function FinishOverlay({ gameId, onPlayAgain, onHome }: FinishOverlayProps) {
   return (
     <div className="overlay">
-      <svg viewBox="-130 -130 260 260" width={Math.min(320, SCENE_HEIGHT / 3)} className="pop-in" aria-hidden="true">
+      <svg viewBox="-130 -130 260 260" width={320} className="pop-in" aria-hidden="true">
         <Sticker>
           <GameArt gameId={gameId} />
         </Sticker>
