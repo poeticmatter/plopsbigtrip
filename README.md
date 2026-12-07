@@ -22,7 +22,7 @@ Finishing a game earns a sticker (see the star button on the home screen).
 
 | Guidance | Source | How the game applies it |
 |----------|--------|-------------------------|
-| Visual, step-by-step routine; same order every time; mark completed steps | National Autistic Society | Toilet Time's picture strip ticks off each step. Every game is a fixed sequence that never changes between plays. |
+| Visual, step-by-step routine; same order every time; mark completed steps | National Autistic Society | Toilet Time's picture strip ticks off each step. Every game runs its steps in the same order every play. Only the river pairs game shuffles, because a fixed layout would be learned by heart and stop being a game. |
 | Children who fear the flush: expose gradually; explain the noise | National Autistic Society | The child starts the flush. A spoken 3-2-1 countdown comes first. Plop explains the whoosh is water rushing. Grown-ups set the flush sound to off, soft or normal. Hand washing comes after the flush, the usual hygiene order, so hands are clean after touching the handle. |
 | Count down before flushing | Raising Children Network | Countdown before every flush. |
 | Use the child's name and consistent words | National Autistic Society | Grown-ups set the child's name and the family word ("poop" or "poo"). Narration uses both. |
