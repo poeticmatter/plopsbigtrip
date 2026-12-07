@@ -2,6 +2,7 @@ import { Plop } from '../../shared/characters/Plop';
 import { colors } from '../../shared/theme';
 import { ToiletSide } from '../../shared/ui/GameArt';
 import { PaperRoll, StepStool } from './BathroomArt';
+import { PinwheelArt } from './BreathingPinwheel';
 import type { ToiletStepId } from './toiletSteps';
 
 const line = {
@@ -49,12 +50,13 @@ function RoutineIcon({ stepId }: { stepId: ToiletStepId }) {
           <path d="M -6 -12 L 16 22 L -24 22 L -24 44 M -2 0 L -26 16" {...line} />
         </g>
       );
-    case 'bubbles':
+    case 'breathe':
       return (
-        <g {...line} fill="#e8f8ff">
-          <circle cx={-22} cy={14} r={18} />
-          <circle cx={14} cy={-10} r={24} />
-          <circle cx={32} cy={26} r={11} />
+        <g>
+          <path d="M 0 0 L 0 46" {...line} />
+          <g transform="scale(0.85)">
+            <PinwheelArt />
+          </g>
         </g>
       );
     case 'plop':
@@ -67,6 +69,14 @@ function RoutineIcon({ stepId }: { stepId: ToiletStepId }) {
       return (
         <g transform="translate(-8 -8) scale(0.7)">
           <PaperRoll />
+        </g>
+      );
+    case 'standUp':
+      return (
+        <g>
+          <circle cx={-16} cy={-28} r={13} {...line} fill={colors.skin} />
+          <path d="M -16 -15 L -16 16 M -16 16 L -28 44 M -16 16 L -4 44 M -34 -2 L 2 -2" {...line} />
+          <path d="M 28 40 L 28 -30 M 14 -16 L 28 -30 L 42 -16" {...line} />
         </g>
       );
     case 'pantsUp':
@@ -91,8 +101,9 @@ function RoutineIcon({ stepId }: { stepId: ToiletStepId }) {
   }
 }
 
-const CARD_SPACING = 160;
-const FIRST_CARD_X = 80;
+const CARD_SPACING = 143;
+const CARD_WIDTH = 128;
+const FIRST_CARD_X = 85;
 const CARD_Y = 930;
 
 interface RoutineStripProps {
@@ -114,9 +125,9 @@ export function RoutineStrip({ stepIds, currentIndex }: RoutineStripProps) {
         return (
           <g key={stepId} transform={`translate(${FIRST_CARD_X + index * CARD_SPACING} ${CARD_Y})`}>
             <rect
-              x={-68}
+              x={-CARD_WIDTH / 2}
               y={-54}
-              width={136}
+              width={CARD_WIDTH}
               height={108}
               rx={20}
               fill={fill}
@@ -127,7 +138,7 @@ export function RoutineStrip({ stepIds, currentIndex }: RoutineStripProps) {
               <RoutineIcon stepId={stepId} />
             </g>
             {isDone && (
-              <g transform="translate(44 -36)">
+              <g transform="translate(42 -36)">
                 <circle r={22} fill={colors.green} stroke={colors.ink} strokeWidth={4} />
                 <path d="M -10 0 L -2 9 L 12 -8" {...line} strokeWidth={6} />
               </g>

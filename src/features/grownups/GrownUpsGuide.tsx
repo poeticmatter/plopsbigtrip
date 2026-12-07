@@ -23,7 +23,7 @@ const TIPS: readonly Tip[] = [
   },
   {
     title: 'Making the flush less scary',
-    body: 'Count “3, 2, 1” before every flush. Let your child watch from the doorway at first, then come a little closer each time. Flushing can wait until after hand washing. Calm music can soften the noise.',
+    body: 'Count “3, 2, 1” before every flush. Let your child watch from the doorway at first, then come a little closer each time. Calm music can soften the noise.',
   },
   {
     title: 'Check the bathroom for sensory triggers',

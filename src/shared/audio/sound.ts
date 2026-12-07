@@ -2,7 +2,8 @@
  * All sound effects are synthesised: soft, short, and with no sharp attacks,
  * because sudden loud noises are a common sensory trigger.
  */
-export type SoundEffect = 'tap' | 'pop' | 'plop' | 'chime' | 'chomp' | 'sparkle' | 'splash' | 'whoosh' | 'squish';
+export type SoundEffect =
+  'tap' | 'pop' | 'plop' | 'chime' | 'chomp' | 'sparkle' | 'splash' | 'whoosh' | 'squish' | 'breeze';
 
 let audioContext: AudioContext | null = null;
 
@@ -99,6 +100,9 @@ export function playSound(effect: SoundEffect, volume: number): void {
       return;
     case 'whoosh':
       playNoise(context, 2.2, level * 1.6, 1800);
+      return;
+    case 'breeze':
+      playNoise(context, 1.2, level * 0.6, 900);
       return;
   }
 }

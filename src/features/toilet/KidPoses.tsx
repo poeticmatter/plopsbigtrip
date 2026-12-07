@@ -107,8 +107,3 @@ export function SittingKid({ arePantsDown, isLeaning }: SittingKidProps) {
     </g>
   );
 }
-
-/** Where bubbles leave the mouth while leaning forward. */
-export const MOUTH_WHILE_LEANING = { x: 750, y: 365 };
-/** Centre of the tummy while sitting, for the "help it come out" tap. */
-export const TUMMY_WHILE_SITTING = { x: 870, y: 520 };

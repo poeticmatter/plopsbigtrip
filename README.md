@@ -11,7 +11,7 @@ The journey map on the home screen shows five stops in trip order. A child can p
 | # | Game | What the child does | What it teaches |
 |---|------|---------------------|-----------------|
 | 1 | **Tummy Trip** | Picks a food, squishes the tummy, then drags the mush through the twisty intestine while it soaks up sparkles, says hi to Plop | Poop is leftovers the body no longer needs. Everybody makes poop. |
-| 2 | **Toilet Time** | Follows a 10-step picture routine: pants, step stool, sit, lean, blow bubbles, poop, wipe, pants, wash, flush | The real routine, with a relaxing position and a predictable, child-started flush |
+| 2 | **Toilet Time** | Follows an 11-step picture routine: pants down, step stool, sit, lean, breathe with a pinwheel (hold, let go), poop, wipe, stand up, pants up, flush, wash (rub to make foam) | The real routine, with a relaxing position and a predictable, child-started flush |
 | 3 | **Pipe Slide** | Turns pipes in a house, apartments and a school so Plop can slide down | Where the flush goes. Every building, including school, works the same way. |
 | 4 | **Cleaning Plant** | Removes a sock, a toy and a wipe, lets Plop rest, pumps bubbles for tiny helpers | Only poop, pee and paper go in the toilet. Water gets cleaned. |
 | 5 | **Back to the River** | Opens the valve, finds river animals, grows flowers from Plop's plant food | The trip ends somewhere happy. Every poop in the toilet starts a new trip. |
@@ -23,10 +23,10 @@ Finishing a game earns a sticker (see the star button on the home screen).
 | Guidance | Source | How the game applies it |
 |----------|--------|-------------------------|
 | Visual, step-by-step routine; same order every time; mark completed steps | National Autistic Society | Toilet Time's picture strip ticks off each step. Every game is a fixed sequence that never changes between plays. |
-| Children who fear the flush: put flushing last, after hand washing; expose gradually; explain the noise | National Autistic Society | Flush is the last step and the child starts it. A spoken 3-2-1 countdown comes first. Plop explains the whoosh is water rushing. Grown-ups set the flush sound to off, soft or normal. |
+| Children who fear the flush: expose gradually; explain the noise | National Autistic Society | The child starts the flush. A spoken 3-2-1 countdown comes first. Plop explains the whoosh is water rushing. Grown-ups set the flush sound to off, soft or normal. Hand washing comes after the flush, the usual hygiene order, so hands are clean after touching the handle. |
 | Count down before flushing | Raising Children Network | Countdown before every flush. |
 | Use the child's name and consistent words | National Autistic Society | Grown-ups set the child's name and the family word ("poop" or "poo"). Narration uses both. |
-| Feet supported, knees bent, relaxing to let poop out | NAS, ERIC | Step stool, knees up, lean forward, slow bubble-blowing. |
+| Feet supported, knees bent, relaxing to let poop out | NAS, ERIC | Step stool, knees up, lean forward, three slow breaths blown at a pinwheel. |
 | Poop as something that has a happy place to go, with the child helping (story-based approach) | "Poo Goes to Pooland", Tamsin Black (NHS) | Plop wants to go to the toilet and on to the river. Plop is never destroyed: Plop becomes plant food that grows flowers, which avoids a sense of losing part of yourself. |
 | Never shame; poop is natural | ERIC, Cleveland Clinic | Positive, matter-of-fact language. "Everybody makes poop." |
 | Sensory sensitivity | NAS, ERIC | No timers, failure states or flashing. Slow animations. Soft synthesised sounds with gentle attacks. Narration slightly slower than normal. |

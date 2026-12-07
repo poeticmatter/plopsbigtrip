@@ -285,3 +285,22 @@ button {
 .no-touch {
   pointer-events: none;
 }
+
+/* The breathing ring fills slowly, then turns green to say "now let go". */
+.breath-fill {
+  animation: breath-fill linear forwards;
+}
+
+@keyframes breath-fill {
+  0% {
+    stroke-dashoffset: 100;
+    stroke: #ffd166;
+  }
+  99% {
+    stroke: #ffd166;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    stroke: #7bd389;
+  }
+}
