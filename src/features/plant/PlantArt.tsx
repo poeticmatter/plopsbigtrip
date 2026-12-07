@@ -1,4 +1,5 @@
 import { colors, OUTLINE_WIDTH } from '../../shared/theme';
+import { ToiletSide } from '../../shared/ui/GameArt';
 
 const stroke = {
   stroke: colors.ink,
@@ -10,6 +11,10 @@ const stroke = {
 export const BIN_POSITION = { x: 330, y: 470 };
 export const TANK = { left: 720, right: 1420, top: 360, bottom: 880, waterTop: 460 };
 export const PUMP_POSITION = { x: 1510, y: 780 };
+/** How far the pump handle travels when pushed all the way down. */
+export const PUMP_TRAVEL = 90;
+/** Where things that are allowed in the toilet carry on, past the comb, towards the big pool. */
+export const PIPE_INLET = { x: 650, y: 735 };
 
 export function Ground() {
   return (
@@ -76,17 +81,43 @@ export function Tank({ waterColor }: { waterColor: string }) {
   );
 }
 
-export function Pump() {
+interface PumpProps {
+  /** 0 with the handle up, PUMP_TRAVEL with it pushed all the way down. */
+  handleDepth: number;
+  /** While the finger holds the handle it follows exactly; otherwise it glides. */
+  isHeld: boolean;
+}
+
+/** An air pump like a bicycle pump: push the handle down to send bubbles into the pool. */
+export function Pump({ handleDepth, isHeld }: PumpProps) {
   const { x, y } = PUMP_POSITION;
   return (
     <g>
       <path d={`M ${x - 40} ${y + 40} L ${TANK.right - 10} ${y + 40}`} stroke={colors.ink} strokeWidth={46} />
       <path d={`M ${x - 40} ${y + 40} L ${TANK.right - 10} ${y + 40}`} stroke={colors.pipe} strokeWidth={32} />
       <g transform={`translate(${x} ${y})`}>
+        <g
+          style={{ transform: `translateY(${handleDepth}px)`, transition: isHeld ? 'none' : 'transform 0.3s ease-out' }}
+        >
+          <rect x={-9} y={-170} width={18} height={180} fill={colors.pipe} {...stroke} strokeWidth={4} />
+          <rect x={-74} y={-190} width={148} height={36} rx={18} fill={colors.yellow} {...stroke} />
+        </g>
         <rect x={-60} y={-60} width={120} height={150} rx={20} fill={colors.purple} {...stroke} />
-        <circle cy={-82} r={36} fill={colors.yellow} {...stroke} />
         <circle cy={20} r={24} fill="#e8f8ff" {...stroke} strokeWidth={4} />
         <circle cx={-8} cy={12} r={6} fill={colors.white} />
+      </g>
+    </g>
+  );
+}
+
+/** A little sign over the pipe: toilet things go this way. */
+export function ToiletSign() {
+  return (
+    <g transform={`translate(${PIPE_INLET.x} ${PIPE_INLET.y - 215})`}>
+      <path d="M 0 40 L 0 120" {...stroke} strokeWidth={10} />
+      <rect x={-56} y={-50} width={112} height={96} rx={18} fill={colors.white} {...stroke} />
+      <g transform="translate(4 -4) scale(0.62)">
+        <ToiletSide outlineWidth={OUTLINE_WIDTH / 0.62} />
       </g>
     </g>
   );

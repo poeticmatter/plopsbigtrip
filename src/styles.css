@@ -304,3 +304,19 @@ button {
     stroke: #7bd389;
   }
 }
+
+/* New things drift in gently from the left, like they are floating along with the water. */
+.float-in {
+  animation: float-in 1s ease-out both;
+}
+
+@keyframes float-in {
+  from {
+    transform: translateX(-420px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
