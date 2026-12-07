@@ -11,15 +11,20 @@ const stroke = {
 export const MOUTH = { x: 620, y: 305 };
 export const BODY_EXIT = { x: 620, y: 800 };
 
+/** Starts at the mouth, but the head is drawn on top, so the tube shows from the chin down. */
 const FOOD_PIPE_PATH = 'M 620 305 L 620 360 Q 622 420 652 470';
+/** Four wide loops that fill the tummy, so there is room to drag the food through them. */
 const LONG_TUBE_PATH =
-  'M 625 515 C 560 525 540 560 575 580 C 610 600 690 585 690 615 C 690 650 560 640 560 675 C 560 710 680 700 680 735 C 680 760 625 760 620 800';
+  'M 605 528 C 555 532 545 580 575 580 L 665 580 A 29 29 0 0 1 665 638 L 575 638 A 29 29 0 0 0 575 696 L 665 696 A 29 29 0 0 1 665 754 L 645 754 Q 620 754 620 800';
+export const LONG_TUBE_WIDTH = 34;
+export const TUBE_COLOR = '#ff9fb2';
+const TUBE_OUTLINE = 12;
 
 function Tube({ d, width, pathRef }: { d: string; width: number; pathRef?: Ref<SVGPathElement> }) {
   return (
     <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <path d={d} stroke={colors.ink} strokeWidth={width + 12} />
-      <path ref={pathRef} d={d} stroke="#ff9fb2" strokeWidth={width} />
+      <path d={d} stroke={colors.ink} strokeWidth={width + TUBE_OUTLINE} />
+      <path ref={pathRef} d={d} stroke={TUBE_COLOR} strokeWidth={width} />
     </g>
   );
 }
@@ -48,7 +53,7 @@ function Limbs() {
   );
 }
 
-function Head({ isMouthOpen }: { isMouthOpen: boolean }) {
+export function Head({ isMouthOpen }: { isMouthOpen: boolean }) {
   return (
     <g>
       <circle cx={497} cy={245} r={26} fill={colors.skin} {...stroke} />
@@ -75,13 +80,15 @@ function Head({ isMouthOpen }: { isMouthOpen: boolean }) {
 }
 
 interface BodyArtProps {
-  isMouthOpen: boolean;
   foodPipeRef: Ref<SVGPathElement>;
   longTubeRef: Ref<SVGPathElement>;
 }
 
-/** A friendly child with a see-through tummy, so the food's journey is visible. */
-export function BodyArt({ isMouthOpen, foodPipeRef, longTubeRef }: BodyArtProps) {
+/**
+ * A friendly child with a see-through tummy, so the food's journey is visible.
+ * Draw Head afterwards, on top of the tubes and the food.
+ */
+export function BodyArt({ foodPipeRef, longTubeRef }: BodyArtProps) {
   return (
     <g>
       <Limbs />
@@ -89,9 +96,8 @@ export function BodyArt({ isMouthOpen, foodPipeRef, longTubeRef }: BodyArtProps)
       <circle cx={830} cy={650} r={34} fill={colors.skin} {...stroke} />
       <rect x={470} y={370} width={300} height={430} rx={120} fill={colors.shirt} {...stroke} />
       <rect x={505} y={405} width={230} height={370} rx={100} fill="#ffe4e1" {...stroke} strokeWidth={5} />
-      <Head isMouthOpen={isMouthOpen} />
       <Tube d={FOOD_PIPE_PATH} width={26} pathRef={foodPipeRef} />
-      <Tube d={LONG_TUBE_PATH} width={34} pathRef={longTubeRef} />
+      <Tube d={LONG_TUBE_PATH} width={LONG_TUBE_WIDTH} pathRef={longTubeRef} />
     </g>
   );
 }
@@ -105,4 +111,12 @@ export function Stomach() {
   );
 }
 
-export const STOMACH_CENTER = { x: 660, y: 480 };
+/** The tube stretching around a lump of food as it is squeezed along. Drawn around (0, 0). */
+export function TubeBulge({ radius }: { radius: number }) {
+  return (
+    <g>
+      <circle r={radius + TUBE_OUTLINE / 2} fill={colors.ink} />
+      <circle r={radius} fill={TUBE_COLOR} />
+    </g>
+  );
+}

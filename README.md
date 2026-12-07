@@ -10,7 +10,7 @@ The journey map on the home screen shows five stops in trip order. A child can p
 
 | # | Game | What the child does | What it teaches |
 |---|------|---------------------|-----------------|
-| 1 | **Tummy Trip** | Picks a food, squishes the tummy, collects sparkles, says hi to Plop | Poop is leftovers the body no longer needs. Everybody makes poop. |
+| 1 | **Tummy Trip** | Picks a food, squishes the tummy, then drags the mush through the twisty intestine while it soaks up sparkles, says hi to Plop | Poop is leftovers the body no longer needs. Everybody makes poop. |
 | 2 | **Toilet Time** | Follows a 10-step picture routine: pants, step stool, sit, lean, blow bubbles, poop, wipe, pants, wash, flush | The real routine, with a relaxing position and a predictable, child-started flush |
 | 3 | **Pipe Slide** | Turns pipes in a house, apartments and a school so Plop can slide down | Where the flush goes. Every building, including school, works the same way. |
 | 4 | **Cleaning Plant** | Removes a sock, a toy and a wipe, lets Plop rest, pumps bubbles for tiny helpers | Only poop, pee and paper go in the toilet. Water gets cleaned. |
