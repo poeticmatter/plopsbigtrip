@@ -2,6 +2,7 @@ import { useAppState } from '../../app/AppState';
 import type { FlushSoundLevel } from '../../app/settings';
 import type { PoopWord } from '../../shared/text/formatLine';
 import { GrownUpsGuide } from './GrownUpsGuide';
+import { VoicePicker } from './VoicePicker';
 import './grownups.css';
 
 const FLUSH_LEVELS: readonly { value: FlushSoundLevel; label: string }[] = [
@@ -78,6 +79,11 @@ export function GrownUpsArea({ onClose }: { onClose: () => void }) {
             selected={settings.isNarrationOn ? 'on' : 'off'}
             onSelect={(value) => updateSettings({ isNarrationOn: value === 'on' })}
           />
+        </div>
+
+        <div className="field">
+          <span>Narration voice</span>
+          <VoicePicker />
         </div>
 
         <label className="field">

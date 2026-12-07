@@ -128,3 +128,21 @@
   margin-top: 20px;
   font-weight: 700;
 }
+
+.voice-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.voice-row select {
+  font-family: inherit;
+  font-size: 18px;
+  padding: 10px 14px;
+  border: 3px solid #3d2a1e;
+  border-radius: 14px;
+  background: #ffffff;
+  max-width: 100%;
+  min-width: 0;
+}

@@ -10,6 +10,8 @@ export interface Settings {
   effectsVolume: number;
   /** Separate from effects so grown-ups can raise the flush sound gradually, as exposure work suggests. */
   flushSound: FlushSoundLevel;
+  /** A device voice chosen by a grown-up; null picks the best-sounding English voice automatically. */
+  voiceId: string | null;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -18,6 +20,7 @@ export const DEFAULT_SETTINGS: Settings = {
   isNarrationOn: true,
   effectsVolume: 0.7,
   flushSound: 'soft',
+  voiceId: null,
 };
 
 export const FLUSH_VOLUME: Record<FlushSoundLevel, number> = {
@@ -45,6 +48,7 @@ export function parseSettings(raw: unknown): Settings {
   if (raw.flushSound === 'off' || raw.flushSound === 'soft' || raw.flushSound === 'normal') {
     settings.flushSound = raw.flushSound;
   }
+  if (typeof raw.voiceId === 'string') settings.voiceId = raw.voiceId;
   return settings;
 }
 

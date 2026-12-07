@@ -83,9 +83,11 @@ export function JourneyMap({ onOpenGame, onOpenStickers, onOpenGrownUps }: Journ
   const { settings, stickerCounts, playEffect } = useAppState();
 
   // Greet once per visit to the map, not again on every settings change.
-  const greeting = useRef(settings.isNarrationOn ? formatLine(WELCOME_LINE, settings) : null);
+  const greeting = useRef(
+    settings.isNarrationOn ? { line: formatLine(WELCOME_LINE, settings), voiceId: settings.voiceId } : null,
+  );
   useEffect(() => {
-    if (greeting.current !== null) speak(greeting.current);
+    if (greeting.current !== null) speak(greeting.current.line, greeting.current.voiceId);
   }, []);
 
   const openGame = (gameId: GameId) => {
@@ -121,7 +123,7 @@ export function JourneyMap({ onOpenGame, onOpenStickers, onOpenGrownUps }: Journ
           Plop's Big Trip
         </text>
         <At x={300} y={150} scale={0.7}>
-          <g className="tap-target bob" onPointerDown={() => speak(formatLine(PLOP_LINE, settings))}>
+          <g className="tap-target bob" onPointerDown={() => speak(formatLine(PLOP_LINE, settings), settings.voiceId)}>
             <Plop mood="excited" />
           </g>
         </At>

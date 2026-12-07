@@ -21,8 +21,8 @@ export function SceneFrame({ line, background, onHome, children, overlay }: Scen
   const caption = formatLine(line, settings);
 
   useEffect(() => {
-    if (settings.isNarrationOn) speak(caption);
-  }, [caption, settings.isNarrationOn]);
+    if (settings.isNarrationOn) speak(caption, settings.voiceId);
+  }, [caption, settings.isNarrationOn, settings.voiceId]);
 
   useEffect(() => stopSpeaking, []);
 
@@ -43,7 +43,7 @@ export function SceneFrame({ line, background, onHome, children, overlay }: Scen
         </div>
         <button
           className="round-button bar-button"
-          onClick={() => speak(caption)}
+          onClick={() => speak(caption, settings.voiceId)}
           aria-label="Hear it again"
         >
           <SpeakerIcon />
