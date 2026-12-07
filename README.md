@@ -14,7 +14,7 @@ The journey map on the home screen shows five stops in trip order. A child can p
 | 2 | **Toilet Time** | Follows an 11-step picture routine: pants down, step stool, sit, lean, breathe with a pinwheel (hold, let go), poop, wipe, stand up, pants up, flush, wash (rub to make foam) | The real routine, with a relaxing position and a predictable, child-started flush |
 | 3 | **Pipe Slide** | Turns pipes in a house, apartments and a school so Plop can slide down | Where the flush goes. Every building, including school, works the same way. |
 | 4 | **Cleaning Plant** | Drags a sock, toilet paper, a toy and a wet wipe into the bin or on down the toilet pipe, pushes an air pump to wake the sleepy tiny helpers, drags the helpers to gobble the dirt | Only poop, pee and paper go in the toilet. Water gets cleaned by tiny living helpers that need air. |
-| 5 | **Back to the River** | Opens the valve, finds river animals, grows flowers from Plop's plant food | The trip ends somewhere happy. Every poop in the toilet starts a new trip. |
+| 5 | **Back to the River** | Turns the valve wheel round and round to let clean water out, plays a pairs game with the river animals hiding under ripples, carries a watering can over Plop's plant food to grow flowers | The trip ends somewhere happy. Every poop in the toilet starts a new trip. |
 
 Finishing a game earns a sticker (see the star button on the home screen).
 
@@ -54,7 +54,7 @@ All sounds are synthesised with Web Audio. Narration uses the device's text-to-s
 
 ```sh
 npm install
-npm test          # unit tests (settings, stickers, pipe puzzles, text, colours)
+npm test          # unit tests (settings, stickers, pipe puzzles, tube dragging, sorting, pairs game, text, colours)
 npm run dev       # browser preview (landscape window)
 ```
 

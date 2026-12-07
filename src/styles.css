@@ -320,3 +320,18 @@ button {
     opacity: 1;
   }
 }
+
+.drip {
+  animation: drip 0.7s ease-in infinite;
+}
+
+@keyframes drip {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(110px);
+    opacity: 0;
+  }
+}

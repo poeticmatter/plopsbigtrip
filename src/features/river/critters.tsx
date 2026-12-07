@@ -1,7 +1,17 @@
 import { colors, OUTLINE_WIDTH } from '../../shared/theme';
 import { Fish } from '../../shared/ui/GameArt';
 
-export type CritterKind = 'orangeFish' | 'purpleFish' | 'duck' | 'frog';
+export const CRITTER_KINDS = ['orangeFish', 'purpleFish', 'duck', 'frog'] as const;
+
+export type CritterKind = (typeof CRITTER_KINDS)[number];
+
+/** Said when the child finds a pair, so each match feels like meeting someone. */
+export const PAIR_LINES: Record<CritterKind, string> = {
+  orangeFish: 'Two orange fish! They swim in clean water.',
+  purpleFish: 'Two purple fish! Splish, splash!',
+  duck: 'Two ducks! Quack, quack!',
+  frog: 'Two frogs! Ribbit!',
+};
 
 const stroke = {
   stroke: colors.ink,

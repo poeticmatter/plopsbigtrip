@@ -30,20 +30,21 @@ export function Landscape({ riverColor }: { riverColor: string }) {
   );
 }
 
-export function OutflowPipe({ isOpen }: { isOpen: boolean }) {
+/** Clean water pours out more strongly as the valve opens; `flow` runs from 0 (shut) to 1 (open). */
+export function OutflowPipe({ flow }: { flow: number }) {
   return (
     <g>
       <path d="M -20 480 L 230 480" stroke={colors.ink} strokeWidth={76} />
       <path d="M -20 480 L 230 480" stroke={colors.pipe} strokeWidth={62} />
       <rect x={222} y={436} width={30} height={88} rx={8} fill={colors.pipeDark} {...stroke} strokeWidth={5} />
       <path d={`M ${VALVE_POSITION.x} 444 L ${VALVE_POSITION.x} ${VALVE_POSITION.y}`} {...stroke} strokeWidth={14} />
-      {isOpen && (
-        <g className="fade-in">
+      {flow > 0 && (
+        <g style={{ opacity: Math.min(1, flow * 2) }}>
           <path
             d="M 250 470 Q 330 480 330 620"
             fill="none"
             stroke={colors.water}
-            strokeWidth={50}
+            strokeWidth={12 + 38 * flow}
             strokeLinecap="round"
           />
           <path
@@ -52,7 +53,7 @@ export function OutflowPipe({ isOpen }: { isOpen: boolean }) {
             stroke={colors.white}
             strokeWidth={8}
             strokeLinecap="round"
-            opacity={0.8}
+            opacity={0.8 * flow}
           />
         </g>
       )}
@@ -61,9 +62,9 @@ export function OutflowPipe({ isOpen }: { isOpen: boolean }) {
 }
 
 /** The wheel the child turns to let clean water out. Drawn around (0, 0). */
-export function ValveWheel({ isOpen }: { isOpen: boolean }) {
+export function ValveWheel({ rotationDegrees }: { rotationDegrees: number }) {
   return (
-    <g style={{ transform: `rotate(${isOpen ? 360 : 0}deg)`, transition: 'transform 1.4s ease-in-out' }}>
+    <g style={{ transform: `rotate(${rotationDegrees}deg)`, transition: 'transform 0.15s ease-out' }}>
       <circle r={58} fill="none" stroke={colors.ink} strokeWidth={26} />
       <circle r={58} fill="none" stroke={colors.orange} strokeWidth={14} />
       <path d="M -58 0 L 58 0 M 0 -58 L 0 58" {...stroke} strokeWidth={12} />
@@ -104,6 +105,47 @@ export function Flower({ petalColor }: { petalColor: string }) {
         />
       ))}
       <circle cy={-100} r={16} fill={colors.yellow} {...stroke} strokeWidth={4} />
+    </g>
+  );
+}
+
+/** A little mound of Plop's plant food with a seed in it. Drawn around (0, 0). */
+export function Seed() {
+  return (
+    <g>
+      <ellipse rx={30} ry={14} fill="#6e452c" {...stroke} strokeWidth={4} />
+      <ellipse cy={-6} rx={9} ry={7} fill={colors.plopLight} {...stroke} strokeWidth={3} />
+    </g>
+  );
+}
+
+const POUR_TILT_DEGREES = -18;
+/** Where the water comes out while the can is tilted, relative to the can's centre (the spout end, rotated). */
+export const POURING_SPOUT_TIP = { x: -121, y: -9 };
+
+/** Drawn around (0, 0), spout pointing left. */
+export function WateringCan({ isPouring }: { isPouring: boolean }) {
+  return (
+    <g>
+      <g style={{ transform: `rotate(${isPouring ? POUR_TILT_DEGREES : 0}deg)`, transition: 'transform 0.3s ease' }}>
+        <path d="M -40 -10 L -112 -46" {...stroke} strokeWidth={22} />
+        <path d="M -40 -10 L -112 -46" stroke={colors.green} strokeWidth={10} strokeLinecap="round" />
+        <path d="M 30 -50 Q 80 -50 72 0 Q 66 30 44 30" fill="none" {...stroke} strokeWidth={16} />
+        <path d="M 30 -50 Q 80 -50 72 0 Q 66 30 44 30" fill="none" stroke={colors.green} strokeWidth={6} />
+        <rect x={-50} y={-44} width={100} height={88} rx={22} fill={colors.green} {...stroke} />
+        <ellipse cx={-14} cy={-14} rx={12} ry={18} fill="#c4f0cc" />
+      </g>
+      {isPouring && (
+        <g transform={`translate(${POURING_SPOUT_TIP.x} ${POURING_SPOUT_TIP.y + 10})`} className="no-touch">
+          {[-12, 0, 12].map((dx, index) => (
+            <g key={dx} transform={`translate(${dx} 0)`}>
+              <g className="drip" style={{ animationDelay: `${index * 0.2}s` }}>
+                <path d="M 0 0 Q 8 12 0 18 Q -8 12 0 0" fill={colors.water} stroke={colors.waterDeep} strokeWidth={3} />
+              </g>
+            </g>
+          ))}
+        </g>
+      )}
     </g>
   );
 }
