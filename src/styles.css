@@ -58,21 +58,50 @@ button {
   height: 56px;
 }
 
+.scene.has-caption-bar {
+  display: flex;
+  flex-direction: column;
+}
+
+.caption-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: max(8px, env(safe-area-inset-top)) 12px 6px;
+}
+
+.round-button.bar-button {
+  position: static;
+  flex: none;
+  width: clamp(52px, 11vh, 92px);
+  height: clamp(52px, 11vh, 92px);
+  border-width: 4px;
+}
+
+.round-button.bar-button svg {
+  width: 62%;
+  height: 62%;
+}
+
+/* Sized by the screen's height as well as its width, so it stays small on short tablet screens. */
 .caption {
-  position: absolute;
-  top: max(20px, env(safe-area-inset-top));
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: calc(100% - 260px);
-  padding: 14px 32px;
-  border-radius: 40px;
+  flex: 1;
+  min-width: 0;
+  padding: 8px 24px;
+  border-radius: 32px;
   background: #fffffff2;
-  border: 5px solid #3d2a1e;
-  font-size: clamp(22px, 3.1vw, 38px);
+  border: 4px solid #3d2a1e;
+  font-size: clamp(16px, min(2.5vw, 4.4vh), 34px);
   font-weight: 800;
   text-align: center;
   line-height: 1.2;
   box-sizing: border-box;
+}
+
+.scene-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
 }
 
 /* Gentle, slow animations only: nothing flashes, shakes hard, or moves fast. */

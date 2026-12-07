@@ -32,19 +32,28 @@ export function SceneFrame({ line, background, onHome, children, overlay }: Scen
   };
 
   return (
-    <div className="scene" style={{ background }}>
-      <svg className="scene-art" viewBox={`0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`} preserveAspectRatio="xMidYMid meet">
-        {children}
-      </svg>
-      <div className="caption" aria-live="polite">
-        {caption}
+    <div className="scene has-caption-bar" style={{ background }}>
+      {/* The caption sits in its own strip so it never covers the game, even on short screens. */}
+      <div className="caption-bar">
+        <button className="round-button bar-button" onClick={goHome} aria-label="Go home">
+          <HomeIcon />
+        </button>
+        <div className="caption" aria-live="polite">
+          {caption}
+        </div>
+        <button
+          className="round-button bar-button"
+          onClick={() => speak(caption)}
+          aria-label="Hear it again"
+        >
+          <SpeakerIcon />
+        </button>
       </div>
-      <button className="round-button" style={{ left: 16 }} onClick={goHome} aria-label="Go home">
-        <HomeIcon />
-      </button>
-      <button className="round-button" style={{ right: 16 }} onClick={() => speak(caption)} aria-label="Hear it again">
-        <SpeakerIcon />
-      </button>
+      <div className="scene-stage">
+        <svg className="scene-art" viewBox={`0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`} preserveAspectRatio="xMidYMid meet">
+          {children}
+        </svg>
+      </div>
       {overlay}
     </div>
   );

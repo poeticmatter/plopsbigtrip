@@ -34,7 +34,7 @@ interface Camera {
   y: number;
   scale: number;
 }
-// Shrunk a little so the child's head stays clear of the caption at the top.
+// Leaves room on the right for the three foods.
 const WIDE_CAMERA: Camera = { x: 110, y: 130, scale: 0.86 };
 const TUMMY_CAMERA: Camera = { x: -440, y: -660, scale: 2 };
 const ZOOM_MS = 1400;
